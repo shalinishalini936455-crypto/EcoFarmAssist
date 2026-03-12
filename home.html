@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>EcoFarmAssist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f4fff4;
+font-family:Arial;
+}
+
+.navbar{
+background:#2e8b57;
+}
+
+.hero{
+background:linear-gradient(green,lightgreen);
+color:white;
+padding:40px;
+text-align:center;
+}
+
+.form-section{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+.card{
+box-shadow:0 0 10px #ccc;
+}
+
+.footer{
+background:#2e8b57;
+color:white;
+padding:15px;
+margin-top:40px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center">
+<img src="{{ url_for('static', filename='logo.png') }}">
+<b>EcoFarmAssist</b>
+</a>
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="home.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="modern.html">Modern Farming</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="product.html">Products</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="query.html">Query</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="customer.html">Customer</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="market.html">Market Price</a>
+</li>
+
+
+<a href="community.html">
+  <button style="padding:10px 20px; background:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer;">
+    Go to Community
+  </button>
+</a>
+
+</ul>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+<h1>EcoFarmAssist - Smart Crop Recommendation System</h1>
+
+<p>Improve your farm productivity using smart technology</p>
+
+</div>
+
+
+<!-- FARM FORM -->
+
+<div class="container mt-4">
+
+<div class="form-section">
+
+<h3 class="text-center mb-4">Enter Farm Details</h3>
+
+<!-- ROW 1 -->
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label>Soil Type</label>
+
+<select class="form-control" id="soil">
+<option>Black Soil</option>
+<option>Red Soil</option>
+<option>Sandy Soil</option>
+<option>Clay Soil</option>
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Land Area (acres)</label>
+
+<input class="form-control" id="land" placeholder="Enter land area">
+
+</div>
+
+<div class="col-md-4">
+
+<label>Season</label>
+
+<select class="form-control" id="season">
+<option>Summer</option>
+<option>Winter</option>
+<option>Rainy</option>
+</select>
+
+</div>
+
+</div>
+
+<br>
+
+<!-- ROW 2 -->
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label>Previous Crop</label>
+
+<select class="form-control" id="previousCrop">
+<option>Rice</option>
+<option>Wheat</option>
+<option>Maize</option>
+<option>Groundnut</option>
+<option>Cotton</option>
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Temperature (°C)</label>
+
+<input class="form-control" id="temp" placeholder="Auto detected" readonly>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Rainfall (mm)</label>
+
+<input class="form-control" id="rain" placeholder="Auto detected" readonly>
+
+</div>
+
+</div>
+
+<br>
+
+<!-- ROW 3 -->
+
+<div class="row">
+
+<div class="col-md-4">
+
+<label>Water Availability</label>
+
+<select class="form-control" id="water">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Farm Location</label>
+
+<p id="location" class="form-control">Click Detect Location</p>
+
+</div>
+
+<div class="col-md-4 d-flex align-items-end">
+
+<button class="btn btn-primary w-100" onclick="detectLocation()">
+Detect Farm Location
+</button>
+
+</div>
+
+</div>
+
+<br>
+
+<!-- BUTTONS -->
+
+<div class="text-center">
+
+<button class="btn btn-success btn-lg" onclick="predictCrop()">
+Predict Crop
+</button>
+
+<br><br>
+
+<button class="btn btn-info" onclick="predictYield()">
+Predict Crop Yield
+</button>
+
+<p id="yieldResult"></p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- RESULT -->
+
+<div class="container mt-4">
+
+<div class="alert alert-success text-center">
+
+<h4 id="result">Recommended Crop: ---</h4>
+
+<p>Based on your soil and weather data</p>
+
+</div>
+
+</div>
+
+
+<!-- PLANT DISEASE DETECTION -->
+
+<div class="container mt-4">
+
+<h3 class="text-center">Plant Disease Detection</h3>
+
+<div class="card p-4 text-center">
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<label>Upload Plant Image</label><br><br>
+
+<input type="file" name="image" required class="form-control">
+
+<br>
+
+<button type="submit" class="btn btn-success">
+Detect Disease
+</button>
+
+</form>
+
+</div>
+
+</div>
+<div class="container mt-4">
+
+<h3 class="text-center">Future Weather Alerts</h3>
+
+<div class="alert alert-warning text-center">
+
+<p id="rainAlert">Rain Alert: Waiting...</p>
+<p id="droughtAlert">Drought Alert: Waiting...</p>
+<p id="stormAlert">Storm Alert: Waiting...</p>
+
+<button class="btn btn-danger" onclick="checkWeatherAlerts()">
+Check Future Weather
+</button>
+
+</div>
+
+</div>
+
+<!-- FARMER TIPS -->
+
+<div class="container mt-4">
+
+<h3 class="text-center mb-4">Farmer Tips</h3>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>Use Drip Irrigation</h5>
+
+<p>Drip irrigation saves water and improves crop yield.</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>Check Soil Health</h5>
+
+<p>Regular soil testing improves productivity.</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>Modern Farming</h5>
+
+<p>Use greenhouse technology to protect crops.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<p>© 2026 EcoFarmAssist | Smart Agriculture Support System</p>
+
+</div>
+
+
+<script src="script.js"></script>
+<!-- CHATBOT BUTTON -->
+
+<button id="chatButton" onclick="openChat()" 
+style="position:fixed;bottom:20px;right:20px;background:#2e8b57;color:white;border:none;padding:15px;border-radius:50%;font-size:20px;">
+💬
+</button>
+<div id="chatBox" style="display:none;position:fixed;bottom:80px;right:20px;width:300px;background:white;border-radius:10px;box-shadow:0 0 10px #999;">
+
+<div style="background:#2e8b57;color:white;padding:10px;">
+EcoFarmAssist Chatbot
+</div>
+
+<div id="chatMessages" style="height:200px;overflow:auto;padding:10px;"></div>
+
+<input id="userInput" class="form-control" placeholder="Ask farming question">
+
+<button onclick="sendMessage()" class="btn btn-success w-100">
+Send
+</button>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

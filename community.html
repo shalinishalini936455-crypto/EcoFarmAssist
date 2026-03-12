@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoFarm Community</title>
+<link rel="stylesheet" href="professional-community.css">
+</head>
+<body>
+
+<!-- ===== TOP NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">EcoFarmAssist</div>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="modern.html">Modern Farming</a>
+    <a href="product.html">Products</a>
+    <a href="query.html">Query</a>
+    <a href="customer.html">Customer</a>
+    <a href="market.html">Market Price</a>
+    <a href="professional-community.html"><button class="nav-btn active">Community</button></a>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="container">
+  
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="profile-card">
+      <img src="profile-placeholder.png" alt="Profile" class="profile-img">
+      <h3 id="user-name">Loading...</h3>
+      <p>EcoFarm Member</p>
+    </div>
+
+    <div class="friends-section">
+      <h4>Friends</h4>
+      <div id="friends-list"></div>
+      <div class="add-friend">
+        <input type="text" id="friend-email" placeholder="Enter email">
+        <button onclick="addFriend()">Add</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- CHAT SECTION -->
+    <section class="chat-section">
+      <h3>Chat</h3>
+      <div class="chat-container" id="chat-container">
+        <p>Select a friend to start chatting.</p>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chat-input" placeholder="Type your message">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+
+    <!-- POSTS SECTION -->
+    <section class="posts-section">
+      <h3>Suggestions / Posts</h3>
+      <div class="add-post">
+        <input type="text" id="post-input" placeholder="Write a suggestion">
+        <button onclick="addPost()">Post</button>
+      </div>
+      <div id="posts-container"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="professional-community.js"></script>
+</body>
+</html>
